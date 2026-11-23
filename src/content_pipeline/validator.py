@@ -184,10 +184,27 @@ def _validate_blog_schema(content: str) -> list[str]:
     if "이 글에서 다루는 것" not in content:
         issues.append("상단 목차형 요약 섹션('■ 이 글에서 다루는 것')이 없어요")
     else:
+        # 목차 항목 = 본문 ■ 섹션 제목 (글자 그대로, 순서 동일) — 2026-11-22 사용자 결정
         toc_section = content.split("이 글에서 다루는 것", 1)[1].split("■", 1)[0]
-        toc_items = re.findall(r'(?m)^\s*·', toc_section)
-        if len(toc_items) < 5:
-            issues.append(f"상단 목차 항목이 {len(toc_items)}개예요 (5~6개 필요)")
+        toc_items = [t.strip() for t in re.findall(r'(?m)^\s*·\s*(.+)$', toc_section)]
+        section_titles = [
+            t.strip()
+            for t in re.findall(r'(?m)^■\s*(.+)$', content)
+            if "이 글에서 다루는 것" not in t
+        ]
+        if not toc_items:
+            issues.append("상단 목차에 항목이 없어요 (본문 ■ 섹션 제목을 · 항목으로 나열할 것)")
+        elif toc_items != section_titles:
+            missing = [t for t in section_titles if t not in toc_items]
+            extra = [t for t in toc_items if t not in section_titles]
+            detail = []
+            if missing:
+                detail.append(f"목차에 없는 섹션: {missing}")
+            if extra:
+                detail.append(f"본문에 없는 목차 항목: {extra}")
+            if not detail:
+                detail.append("순서가 달라요")
+            issues.append("상단 목차가 본문 ■ 섹션 제목과 일치하지 않아요 (" + "; ".join(detail) + ")")
 
     # 하단 FAQ (선택: 필요하다고 판단될 때만 넣음, 넣었다면 질문 2개 이상)
     if "더 생각해볼 것들" in content:
