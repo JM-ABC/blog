@@ -1,0 +1,16 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+*{margin:0;padding:0;box-sizing:border-box;word-break:keep-all;}
+:root{--accent:#E8452C;--accent-lt:#FF8A6B;}
+body,.card{width:1080px;height:1080px;background:#0A0A0A;font-family:'Pretendard',sans-serif;color:#FFF;position:relative;overflow:hidden;}
+.brand{position:absolute;top:60px;left:90px;z-index:5;font-size:30px;font-weight:900;letter-spacing:-1px;}
+.brand span{display:block;font-size:20px;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.7);margin-top:6px;}
+.cat{position:absolute;top:66px;right:90px;z-index:5;display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800;}
+.cat i{width:16px;height:16px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:0 0 0 3px rgba(255,255,255,.9);}
+.clip{position:absolute;background:#FFF;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.65);overflow:hidden;}
+.clip img{display:block;width:100%;}
+.pad{padding:22px 26px;}
+.text{position:absolute;left:90px;right:90px;z-index:5;}
+.chip{display:inline-block;background:var(--accent);color:#FFF;font-size:34px;font-weight:800;padding:10px 24px;border-radius:8px;margin-bottom:30px;}
+.head{font-size:76px;font-weight:900;line-height:1.18;letter-spacing:-3px;}
+.head em{font-style:normal;color:var(--accent-lt);}
+.footer{position:absolute;left:64px;right:64px;bottom:40px;z-index:5;font-size:22px;font-weight:600;color:#666;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);}
